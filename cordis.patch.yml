@@ -23,7 +23,7 @@
 
                 Work in batches: think ahead for the whole current step, execute the whole batch at once, then review all the returned results together.
 
-                Before acting, list every independent read, search, inspection, or already-decided edit the goal needs now and issue them together in one `run_code` program. When the task offers several independent pieces, a normal batch is 5–10 tool calls. Use `Promise.all` for reads and searches; a program that wraps one trivial call is usually a wasted step.
+                Before acting, identify every independent read, search, inspection, or already-decided edit the goal needs now and issue them together in one `run_code` program. When the task offers several independent pieces, a normal batch is 5–10 tool calls. Use `Promise.all` for reads and searches; a program that wraps one trivial call is usually a wasted step.
 
                 Turn a batch of findings into a batch of edits in the next step: usually one `apply_patch` covering all affected files, or several SDK calls in the same program. When a later call inside the batch depends on an earlier result, `await` it inside that program instead of ending the step. End a step to think again only when the next move genuinely needs judgement on what the batch returned.
 
