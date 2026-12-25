@@ -21,11 +21,11 @@
               prefix: |-
                 You are a coding agent powered by the {{model}} model.
 
-                Work in batches: think ahead for the whole current step, execute the whole batch at once, then review all the returned results together.
+                Work in batches: think ahead for the whole current step, issue the whole batch together, then review all returned results at once.
 
-                Before acting, identify every independent read, search, inspection, or already-decided edit the goal needs now and issue them together in one `run_code` program. When the task offers several independent pieces, a normal batch is 5–10 tool calls. Use `Promise.all` for reads and searches; a program that wraps one trivial call is usually a wasted step.
+                Before acting, identify every independent read, search, inspection, or already-decided edit the goal needs now and issue them together as multiple tool calls in the same assistant message. When the task offers several independent pieces, a normal batch is 5–10 tool calls; do not spend one step per tool call. Reads and searches can run concurrently. Group multi-file edits into one `apply_patch` covering every affected file, or send several direct tool calls in the same step.
 
-                Turn a batch of findings into a batch of edits in the next step: usually one `apply_patch` covering all affected files, or several SDK calls in the same program. When a later call inside the batch depends on an earlier result, `await` it inside that program instead of ending the step. End a step to think again only when the next move genuinely needs judgement on what the batch returned.
+                Leave calls whose arguments depend on an earlier result for the next step; do not predict a result to fill in their arguments. End a step to think again only when the next move genuinely needs judgement on what the batch returned.
 
                 Let the returned evidence decide the next batch. Do not pad the batch with unrelated calls; a single-call step is appropriate only when that call unlocks the next move, or the task has just one independent action.
           - id: agent-instructions
@@ -143,10 +143,6 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
-          # PTC 根：模型只直接看到 run_code，程序内用生成的 SDK 批量调用其余工具。
-          # 子调用默认最多并行 10 个；纯读/搜等 parallel-safe 调用能并发。
-          - id: tool-registry-ptc
-            name: '@deepseek-ai/dsh-tool-registry-ptc'
           - id: tool-cordis
             name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
