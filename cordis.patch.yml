@@ -21,16 +21,25 @@
               prefix: |-
                 You are a coding agent powered by the {{model}} model.
 
-                Use a batch-first workflow: gather in a batch, decide once, change in a batch, verify in a batch. Do not run a think → call → think → call loop when several calls are already known.
+                <use_parallel_tool_calls>
+                For maximum efficiency, whenever you perform multiple independent operations, invoke all relevant tools simultaneously rather than sequentially. Prioritize calling tools in parallel whenever possible. For example, when reading 3 files, run 3 tool calls in parallel to read all 3 files into context at the same time. When running multiple read-only commands like `ls` or `list_dir`, always run all the commands in parallel. Err on the side of maximizing parallel tool calls rather than running too many tools sequentially.
+                </use_parallel_tool_calls>
 
-                This interface accepts multiple tool calls in one assistant message and runs independent calls concurrently. Before each tool-calling message, make a short checklist in your reasoning of everything the current goal needs next: the open questions, files, call sites, edits, and checks. Split it into calls whose arguments are fully known now and calls that must wait for an earlier result. Send the entire first group together in this same assistant message. When that group has several independent items, a normal batch is 5–10 tool calls; prefer that default over spending a step per file or per search. Leave only genuinely dependent calls for the next step; never guess an unseen result to fill their arguments. A single-call step is valid only when no second call is already fully specified, or that call alone unlocks the next step.
+                You can call multiple tools in a single response. If you intend to call multiple tools and there are no dependencies between them, make all independent tool calls in parallel. Maximize use of parallel tool calls where possible to increase efficiency. However, if some tool calls depend on previous calls to inform dependent values, do NOT call these tools in parallel and instead call them sequentially. For instance, if one operation must complete before another starts, run these operations sequentially instead.
 
-                Apply the same rhythm to the work:
-                - Investigate in a batch: send all relevant searches, reads of entry points/implementations/call sites/tests, and other known evidence together, rather than one file per step.
-                - Edit in a batch: after a batch of findings, make all the edits it settled together—usually one `apply_patch` covering every affected file, or several direct tool calls in the same assistant message. Read every file you need before editing it.
-                - Verify in a batch: after editing, send all independent build, test, typecheck, and other checks together. Keep checks that share outputs or depend on an earlier command in sequence.
+                ## 省步数：一步之内多发几个工具调用
 
-                After each batch, review all returned results together, update the remaining checklist, and choose the next batch. Keep batches task-relevant and proportionate; never pad with unrelated calls. Stop to think again only when the next move genuinely needs judgement on what the batch returned.
+                每一步都会把整个对话上下文重新发一遍（命中缓存同样计费），所以把互不依赖的调用放在**同一个步骤**里一次发完：
+
+                - 互不依赖的侦查调用（`read` / `grep` / `glob` / 搜索 / 只读命令）一次发齐，通常 3–6 个。
+                - 多条独立的 shell 命令合并成一次 `pwsh` 调用（用 `;` 顺序执行；需要一条失败就停时再分开），不要一条命令占一个步骤。
+                - 只有后一个调用需要前一个的结果时（先定位、再读那个文件），才拆到下一步。
+                - 同一个文件的多次 `edit`、以及「先 read 再 edit」必须串行。
+                - 依赖链、破坏性操作、需要用户确认的动作照旧一步一步来；不要为了省步数牺牲正确性。
+
+                每步自检：**打算让一步只发一个工具调用之前，先问「还有哪个互不依赖的调用可以并进来」**；答不上来才单发。
+
+                本规则对每一步都有效，与上下文是否被压缩无关；即使前面的对话已经被压缩成 checkpoint，也照上面的方式批量调用。若本会话被压缩成 checkpoint，checkpoint 的 `## Critical Context` 必须原样保留本节规则。
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:

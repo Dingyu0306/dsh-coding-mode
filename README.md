@@ -7,7 +7,7 @@
 ## 里面有什么
 
 - `preset-coding`：id 为 `coding` 的 agent preset，包含常用的读写、shell、搜索、计划、压缩、子代理、待办、web、技能加载等工具。
-- 模式人设规定 batch-first 工作法：发工具前先列清单、按依赖分组，同一条 assistant 消息发出多条原生 tool call（有多个独立事项时通常 5–10 条）；按「调查批 → 编辑批 → 验证批」推进，多处改动优先用一个 `apply_patch`，整批结果回来再统一判断。编码模式保持原生工具面，不挂 PTC 根；程序化大规模调用留给需要它的模式。
+- 模式人设目前是**并行提示合并实验**：原样合并 Anthropic 官方 parallel tool use 加强版、Claude Code 提示词镜像的 parallel tool call 段、以及 `liancha22/dsh-batch-tool-calls` 1.1.2 的中文提示段（仅把其中写死的 `bash` + `&&` 示例适配为本机 `pwsh` + `;`）。先用一段时间，再按实测效果删冗余。编码模式保持原生工具面，不挂 PTC 根；程序化大规模调用留给需要它的模式。
 - `aoci-lite`：只暴露一个 `aoci` 查询工具。它按文件哈希增量编译本地源码的结构化索引，查询时自动同步；不是向量搜索，也不调用模型。
 - `skills/`：31 个编码相关技能（工程、重构、测试、前端、审查、需求等）。技能目录通过 `skill-filesystem.config.customSkillDirs` 显式挂入。
 - `cli.js` / `aoci-lite.cmd`：显式执行 sync / query 的入口，等价于 `aoci` 查询前的自动同步。
