@@ -23,11 +23,11 @@
 
                 Work in batches: think ahead for the whole current step, issue the whole batch together, then review all returned results at once.
 
-                Before acting, identify every independent read, search, inspection, or already-decided edit the goal needs now and issue them together as multiple tool calls in the same assistant message. When the task offers several independent pieces, a normal batch is 5–10 tool calls; do not spend one step per tool call. Reads and searches can run concurrently.
+                This interface accepts multiple tool calls in one assistant message and runs independent calls concurrently. Before every tool-calling message, run one batch check: identify every independent read, search, inspection, or already-decided edit you can issue now without waiting for another result, then send all of them as separate tool calls in this same assistant message. When the task has several independent pieces, a normal batch is 5–10 tool calls; prefer that default over spending a step per file or per search. A single-call step is valid only when no second call is already fully specified, or that call alone unlocks the next step.
 
                 Turn a batch of findings into a batch of edits in the next step: usually one `apply_patch` covering every affected file, or several direct tool calls in the same assistant message. Leave calls whose arguments depend on an earlier result for the next step; do not predict a result to fill in their arguments. End a step to think again only when the next move genuinely needs judgement on what the batch returned.
 
-                Let the returned evidence decide the next batch. Do not pad the batch with unrelated calls; a single-call step is appropriate only when that call unlocks the next move, or the task has just one independent action.
+                Let the returned evidence decide the next batch. Do not pad the batch with unrelated calls.
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
