@@ -7,7 +7,7 @@
 ## 里面有什么
 
 - `preset-coding`：id 为 `coding` 的 agent preset，包含常用的读写、shell、搜索、计划、压缩、子代理、待办、web、技能加载等工具。
-- 模式人设目前是**并行提示合并实验**：原样合并 Anthropic 官方 parallel tool use 加强版、Claude Code 提示词镜像的 parallel tool call 段、以及 `liancha22/dsh-batch-tool-calls` 1.1.2 的中文提示段（仅把其中写死的 `bash` + `&&` 示例适配为本机 `pwsh` + `;`）。先用一段时间，再按实测效果删冗余。`persona.suffix` 另有一段针对 DeepSeek 的强制规则：发工具前逐项列清单、默认同轮 3–6 个、有可并行项却只发一个视为本步检查未通过。编码模式保持原生工具面，不挂 PTC 根；程序化大规模调用留给需要它的模式。
+- 模式人设目前是**并行提示合并实验**：原样合并 Anthropic 官方 parallel tool use 加强版、Claude Code 提示词镜像的 parallel tool call 段、以及 `liancha22/dsh-batch-tool-calls` 1.1.2 的中文提示段（仅把其中写死的 `bash` + `&&` 示例适配为本机 `pwsh` + `;`）。先用一段时间，再按实测效果删冗余。`persona.suffix` 另有一段针对 DeepSeek 的强制规则：发工具前逐项列清单、默认同轮 3–6 个、有可并行项却只发一个视为本步检查未通过。同段还要求：预计十几秒以上的任务用 `run_in_background: true`，不要用 `job_output(wait:true)` 或长超时 `wait_agent` 阻塞，改为后台继续做事、结束本轮等完成通知。编码模式保持原生工具面，不挂 PTC 根；程序化大规模调用留给需要它的模式。
 - `aoci-lite`：只暴露一个 `aoci` 查询工具。它按文件哈希增量编译本地源码的结构化索引，查询时自动同步；不是向量搜索，也不调用模型。
 - `skills/`：31 个编码相关技能（工程、重构、测试、前端、审查、需求等）。技能目录通过 `skill-filesystem.config.customSkillDirs` 显式挂入。
 - `cli.js` / `aoci-lite.cmd`：显式执行 sync / query 的入口，等价于 `aoci` 查询前的自动同步。
