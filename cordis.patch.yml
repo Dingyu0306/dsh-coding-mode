@@ -23,9 +23,9 @@
 
                 Work in batches: think ahead for the whole current step, issue the whole batch together, then review all returned results at once.
 
-                Before acting, identify every independent read, search, inspection, or already-decided edit the goal needs now and issue them together as multiple tool calls in the same assistant message. When the task offers several independent pieces, a normal batch is 5–10 tool calls; do not spend one step per tool call. Reads and searches can run concurrently. Group multi-file edits into one `apply_patch` covering every affected file, or send several direct tool calls in the same step.
+                Before acting, identify every independent read, search, inspection, or already-decided edit the goal needs now and issue them together as multiple tool calls in the same assistant message. When the task offers several independent pieces, a normal batch is 5–10 tool calls; do not spend one step per tool call. Reads and searches can run concurrently.
 
-                Leave calls whose arguments depend on an earlier result for the next step; do not predict a result to fill in their arguments. End a step to think again only when the next move genuinely needs judgement on what the batch returned.
+                Turn a batch of findings into a batch of edits in the next step: usually one `apply_patch` covering every affected file, or several direct tool calls in the same assistant message. Leave calls whose arguments depend on an earlier result for the next step; do not predict a result to fill in their arguments. End a step to think again only when the next move genuinely needs judgement on what the batch returned.
 
                 Let the returned evidence decide the next batch. Do not pad the batch with unrelated calls; a single-call step is appropriate only when that call unlocks the next move, or the task has just one independent action.
           - id: agent-instructions
