@@ -7,6 +7,7 @@
 ## 里面有什么
 
 - `preset-coding`：id 为 `coding` 的 agent preset，包含常用的读写、shell、搜索、计划、压缩、子代理、待办、web、技能加载等工具。
+- `tool-registry-ptc`：PTC 根。模型直接可见 `run_code`，在 TypeScript 程序里通过生成的 SDK 批量调用其余工具；子调用默认最多并行 10 个，适合一次读/搜多文件或连续多步操作。
 - `aoci-lite`：只暴露一个 `aoci` 查询工具。它按文件哈希增量编译本地源码的结构化索引，查询时自动同步；不是向量搜索，也不调用模型。
 - `skills/`：31 个编码相关技能（工程、重构、测试、前端、审查、需求等）。技能目录通过 `skill-filesystem.config.customSkillDirs` 显式挂入。
 - `cli.js` / `aoci-lite.cmd`：显式执行 sync / query 的入口，等价于 `aoci` 查询前的自动同步。

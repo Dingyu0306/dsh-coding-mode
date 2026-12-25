@@ -134,6 +134,10 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          # PTC 根：模型只直接看到 run_code，程序内用生成的 SDK 批量调用其余工具。
+          # 子调用默认最多并行 10 个；纯读/搜等 parallel-safe 调用能并发。
+          - id: tool-registry-ptc
+            name: '@deepseek-ai/dsh-tool-registry-ptc'
           - id: tool-cordis
             name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
