@@ -9,6 +9,7 @@
 - `preset-coding`：id 为 `coding` 的 agent preset，包含常用的读写、shell、搜索、计划、压缩、子代理、待办、web、技能加载等工具。
 - 编码模式的常驻 persona 只有一段紧凑 prefix：**工作模式**（先盘依赖前沿、同轮批量调用、总步数最少；小活自干/大活拆子 agent 非阻塞；耗时任务后台；主 agent 持续沟通）和**审美**（先判删改加与根因，少而直、单一归属、无转发壳/喉返神经、净行数验收）。约 886 字（工作 446 / 审美 433），无 suffix。
 - `aoci-lite`：只暴露一个 `aoci` 查询工具。它按文件哈希增量编译本地源码的结构化索引，查询时自动同步；不是向量搜索，也不调用模型。
+- `code-atlas`：`code_atlas({root, out?})` 清点仓库全部文件/函数/变量，分批让只读 PI 逐项写一句说明，输出一个 Markdown 文件。它复用 `dsh-pi-pipeline` 的 `pi_ask.py`，模型没准备好时不要调用；`model` / `piAskScript` / `timeoutMs` 等可在这行 config 里改。
 - `skills/`：38 个编码相关技能（工程、重构、测试、前端、审查、需求等）。技能目录通过 `skill-filesystem.config.customSkillDirs` 显式挂入。
 - `cli.js` / `aoci-lite.cmd`：显式执行 sync / query 的入口，等价于 `aoci` 查询前的自动同步。
 

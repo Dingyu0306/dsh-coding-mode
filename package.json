@@ -9,14 +9,16 @@
   "exports": {
     ".": "./index.js",
     "./aoci-lite": "./aoci-lite.js",
+    "./code-atlas": "./code-atlas.js",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "node --test test/aoci-lite.test.mjs"
+    "test": "node --test test/aoci-lite.test.mjs test/code-atlas.test.mjs"
   },
   "files": [
     "index.js",
     "aoci-lite.js",
+    "code-atlas.js",
     "cli.js",
     "aoci-lite.cmd",
     "lib",

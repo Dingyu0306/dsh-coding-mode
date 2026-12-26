@@ -60,6 +60,10 @@
                 - id: 'libs'
                   label: 'libs'
                   root: C:/path/to/your/repo/libs
+          - id: code-atlas
+            name: 'dsh-coding-mode/code-atlas'
+            config:
+              piAskScript: C:/path/to/dsh-pi-pipeline/scheduler/pi_ask.py
           - id: tool-jobs
             name: '@deepseek-ai/dsh-tool-jobs'
           - id: tool-schedule
