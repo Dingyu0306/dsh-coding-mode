@@ -7,7 +7,7 @@
 ## 里面有什么
 
 - `preset-coding`：id 为 `coding` 的 agent preset，包含常用的读写、shell、搜索、计划、压缩、子代理、待办、web、技能加载等工具。
-- 编码模式的常驻 persona 是一份契约：**删改加 → fure-arch → fure-code → 少而直/同根同批**。硬注入：先分故障类型与删改加，生产代码改/重构净≤0、加逐行归因；架构先归唯一所有者；改前读全文、无见证就删、不做转接/兜底/无要求兼容；批量按同根同批，互不依赖的调用同轮并行，耗时任务按类型后台。细则在技能 fure-arch / fure-code / fure-refactor / fure-opt。原先三段重复的并行提示与强制 suffix 已删除（约 2859→1561 字）。
+- 编码模式的常驻 persona 是单一 prefix 契约，按两大块组织：**工作模式（先盘依赖前沿→同轮批量工具推进→最少总步数；小活自干、大任务拆子 agent 非阻塞；耗时任务后台；主 agent 与用户持续沟通）** 和 **编码习惯（先按需求定性删改加，按根因选最小动作，单一归属/无转发壳/少而直，改后验证并报净行数）**。约 1894 字；不再给并行提示叠多种说法，也没有 suffix。细则在技能 fure-arch / fure-code / fure-refactor / fure-opt。
 - `aoci-lite`：只暴露一个 `aoci` 查询工具。它按文件哈希增量编译本地源码的结构化索引，查询时自动同步；不是向量搜索，也不调用模型。
 - `skills/`：31 个编码相关技能（工程、重构、测试、前端、审查、需求等）。技能目录通过 `skill-filesystem.config.customSkillDirs` 显式挂入。
 - `cli.js` / `aoci-lite.cmd`：显式执行 sync / query 的入口，等价于 `aoci` 查询前的自动同步。
